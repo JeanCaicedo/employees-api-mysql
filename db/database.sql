@@ -1,4 +1,4 @@
-CREATE DATABASE IF NOT EXIST companydb;
+CREATE DATABASE IF NOT EXISTS companydb;
 
 USE companydb;
 
