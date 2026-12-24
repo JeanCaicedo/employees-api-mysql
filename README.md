@@ -1,4 +1,4 @@
-# Node-Mysql
+# employees-api-mysql
 
 ![Node.js](https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=node.js&logoColor=white)
 ![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white)
@@ -18,18 +18,22 @@ Ejercicio de aprendizaje.
 ## Estructura
 
 ```
-Node-Mysql/
+employees-api-mysql/
 ├── db/
 │   └── database.sql              # Schema y datos seed
 ├── src/
 │   ├── index.js                  # Arranque del servidor
 │   ├── db.js                     # Pool de conexiones MySQL
+│   ├── middlewares/
+│   │   └── errors.js             # Captura de errores de los controladores
 │   ├── routes/
 │   │   ├── employees.routes.js
 │   │   └── index.routes.js
 │   └── controllers/
 │       ├── employees.controller.js
 │       └── index.controller.js
+├── test/
+│   └── employees.test.js
 └── package.json
 ```
 
@@ -52,8 +56,10 @@ Base: `http://localhost:3000/api`
 | GET    | `/employees`      | Lista todos los empleados  |
 | GET    | `/employees/:id`  | Obtiene un empleado por id |
 | POST   | `/employees`      | Crea un empleado           |
-| PATCH  | `/employees/:id`  | Actualiza un empleado      |
+| PATCH  | `/employees/:id`  | Actualiza `name`, `salary` o ambos |
 | DELETE | `/employees/:id`  | Elimina un empleado        |
+
+Los datos inválidos responden 400, un id inexistente 404 y un fallo de la base de datos 500.
 
 ## Setup
 
@@ -64,7 +70,7 @@ Base: `http://localhost:3000/api`
 mysql -u root -p < db/database.sql
 ```
 
-3. Ajustar credenciales en `src/db.js` si fuera necesario.
+3. Copiar `.env.example` a `.env` y completar las credenciales.
 4. Instalar y arrancar:
 
 ```bash
@@ -72,10 +78,13 @@ npm install
 npm run dev
 ```
 
-## Issues conocidos
+## Pruebas
 
-- El archivo `db/database.sql` tiene un typo: dice `CREATE DATABASE IF NOT EXIST` cuando debería ser `IF NOT EXISTS` (con `S` final). Corregir antes de ejecutar.
-- Credenciales de la BD están hardcodeadas en `src/db.js` (deberían moverse a variables de entorno).
+```bash
+npm test
+```
+
+Usan el runner de Node (`node --test`) y simulan las consultas, así que no necesitan MySQL.
 
 ## Autor
 
