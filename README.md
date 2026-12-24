@@ -59,7 +59,7 @@ Base: `http://localhost:3000/api`
 | PATCH  | `/employees/:id`  | Actualiza `name`, `salary` o ambos |
 | DELETE | `/employees/:id`  | Elimina un empleado        |
 
-Los datos inválidos responden 400, un id inexistente 404 y un fallo de la base de datos 500.
+Los datos inválidos y un `id` que no es un entero positivo responden 400, un id inexistente 404 y un fallo de la base de datos 500.
 
 ## Setup
 

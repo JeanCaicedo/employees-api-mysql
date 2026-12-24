@@ -56,6 +56,18 @@ test('actualizar solo el salario conserva el nombre', async () => {
     assert.deepEqual(params, [undefined, 1500, '1'])
 })
 
+test('un id que no es un entero positivo responde 400 sin consultar la base', async () => {
+    const query = mock.method(pool, 'query', async () => [{affectedRows: 1}])
+
+    for (const id of ['abc', '1abc', '0', '-1', '1.5', '1e3', '2147483648', '99999999999999999999']) {
+        for (const [method, body] of [['GET'], ['PATCH', {salary: 1500}], ['DELETE']]) {
+            const response = await send(method, `/api/employees/${id}`, body)
+            assert.equal(response.status, 400, `${method} ${id}`)
+        }
+    }
+    assert.equal(query.mock.callCount(), 0)
+})
+
 test('actualizar con un campo inválido responde 400', async () => {
     const query = mock.method(pool, 'query', async () => [{affectedRows: 1}])
 
